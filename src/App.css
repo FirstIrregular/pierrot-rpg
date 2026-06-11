@@ -8,17 +8,17 @@ body {
   overflow: hidden;
   background: #000;
 }
+
 .screen {
   width: 100vw;
   height: 100vh;
+  position: relative;
+}
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  overflow: hidden;
-
-  background: black;
+.game {
+  width: 100%;
+  height: 100%;
+  position: relative;
 }
 
 .pierrot {
@@ -28,7 +28,7 @@ body {
   width: 100%;
   height: 100%;
 
-  object-fit: contain;
+  object-fit: cover;
 
   image-rendering: pixelated;
 
@@ -36,20 +36,23 @@ body {
 
   transition: opacity 0.15s ease;
 }
+
 .crack {
   position: absolute;
-
-  inset: 0;
 
   width: 100%;
   height: 100%;
 
-  object-fit: contain;
+  left: 0;
+  top: 0;
+
+  object-fit: cover;
 
   pointer-events: none;
 
   opacity: 0.95;
 }
+
 .crack-0 {
   transform: translate(0px, 150px);
 }
@@ -62,15 +65,14 @@ body {
   transform: translate(32px, 186px);
 }
 
-
 .yes-zone {
   position: absolute;
 
   width: 14%;
   height: 7%;
 
-  left: 35%;
-  top: 77%;
+  left: 34%;
+  top: 72.5%;
 
   background: rgba(0,255,0,.3);
 }
@@ -81,24 +83,34 @@ body {
   width: 14%;
   height: 7%;
 
-  left: 51%;
-  top: 77%;
+  left: 50.5%;
+  top: 72.5%;
 
   background: rgba(255,0,0,.3);
 }
 
-@keyframes breathe {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.01); }
-  100% { transform: scale(1); }
+/* Mobile correction */
+@media (max-width: 768px) {
+  .yes-zone {
+    left: 34%;
+    top: 69.5%;
+  }
+
+  .no-zone {
+    left: 50.5%;
+    top: 69.5%;
+  }
 }
+@keyframes breathe {
+  0% {
+    transform: scale(1);
+  }
 
-.game {
-  position: relative;
+  50% {
+    transform: scale(1.01);
+  }
 
-  aspect-ratio: 3 / 2;
-
-  height: 100vh;
-
-  max-width: 100vw;
+  100% {
+    transform: scale(1);
+  }
 }

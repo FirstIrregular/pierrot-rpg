@@ -5,6 +5,8 @@ type Mode = "neutral" | "smile" | "sad";
 
 const neutralFrames = [
   "/neutral/neutral1.webp",
+  "/neutral/neutral1.webp",
+  "/neutral/neutral1.webp",
   "/neutral/neutral2.webp",
   "/neutral/neutral3.webp",
   "/neutral/neutral4.webp",
@@ -56,21 +58,18 @@ useEffect(() => {
   }, [mode]);
 
   const playSmile = () => {
-    setMode("smile");
+  setMode("smile");
 
-    let i = 0;
+  setFrame(0);
 
-    const interval = setInterval(() => {
-      i++;
+  setTimeout(() => {
+    setFrame(1);
+  }, 250);
 
-      if (i >= smileFrames.length) {
-        clearInterval(interval);
-        i = smileFrames.length - 1;
-      }
-
-      setFrame(i);
-    }, 350);
-  };
+  setTimeout(() => {
+    setFrame(2);
+  }, 550);
+};
 
   const playSad = () => {
   setMode("sad");
@@ -80,19 +79,19 @@ useEffect(() => {
 
   setTimeout(() => {
     setCrackFrame(1);
-  }, 80);
+  }, 50);
 
   setTimeout(() => {
     setCrackFrame(2);
-  }, 160);
+  }, 100);
 
   setTimeout(() => {
     setFrame(1);
-  }, 250);
+  }, 180);
 
   setTimeout(() => {
     setFrame(2);
-  }, 450);
+  }, 300);
 };
 
   const sprite =

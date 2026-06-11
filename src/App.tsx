@@ -104,6 +104,8 @@ useEffect(() => {
 
   return (
   <div className="screen">
+  <div className="game">
+
     <img
       src={sprite}
       className="pierrot"
@@ -111,9 +113,9 @@ useEffect(() => {
 
     {crackFrame >= 0 && (
       <img
-  src={crackFrames[crackFrame]}
-  className={`crack crack-${crackFrame}`}
-/>
+        src={crackFrames[crackFrame]}
+        className={`crack crack-${crackFrame}`}
+      />
     )}
 
     {mode === "neutral" && (
@@ -129,6 +131,6 @@ useEffect(() => {
         />
       </>
     )}
+
   </div>
-);
-}
+</div>);}

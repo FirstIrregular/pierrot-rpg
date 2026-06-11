@@ -4,34 +4,46 @@ import "./App.css";
 type Mode = "neutral" | "smile" | "sad";
 
 const neutralFrames = [
-  "/neutral/neutral1.png",
-  "/neutral/neutral2.png",
-  "/neutral/neutral3.png",
-  "/neutral/neutral4.png",
+  "/neutral/neutral1.webp",
+  "/neutral/neutral2.webp",
+  "/neutral/neutral3.webp",
+  "/neutral/neutral4.webp",
 ];
 
 const smileFrames = [
-  "/smile/smile1.png",
-  "/smile/smile2.png",
-  "/smile/smile3.png",
+  "/smile/smile1.webp",
+  "/smile/smile2.webp",
+  "/smile/smile3.webp",
 ];
 
 const sadFrames = [
-  "/sad/sad1.png",
-  "/sad/sad2.png",
-  "/sad/sad3.png",
+  "/sad/sad1.webp",
+  "/sad/sad2.webp",
+  "/sad/sad3.webp",
 ];
 
 const crackFrames = [
-  "/cracks/crack1.png",
-  "/cracks/crack2.png",
-  "/cracks/crack3.png",
+  "/cracks/crack1.webp",
+  "/cracks/crack2.webp",
+  "/cracks/crack3.webp",
 ];
 
 export default function App() {
   const [mode, setMode] = useState<Mode>("neutral");
   const [frame, setFrame] = useState(0);
   const [crackFrame, setCrackFrame] = useState(-1);
+
+useEffect(() => {
+  [
+    ...neutralFrames,
+    ...smileFrames,
+    ...sadFrames,
+    ...crackFrames,
+  ].forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+}, []);
 
   useEffect(() => {
     if (mode !== "neutral") return;

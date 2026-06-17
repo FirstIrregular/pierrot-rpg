@@ -71,10 +71,10 @@ body {
   width: 14%;
   height: 7%;
 
-  left: 34%;
-  top: 72.5%;
+  left: 35%;
+  top: 81%;
 
-  background: rgba(0,255,0,.3);
+  background: transparent;
 }
 
 .no-zone {
@@ -83,24 +83,12 @@ body {
   width: 14%;
   height: 7%;
 
-  left: 50.5%;
-  top: 72.5%;
+  left: 51%;
+  top: 81%;
 
-  background: rgba(255,0,0,.3);
+  background: transparent;
 }
 
-/* Mobile correction */
-@media (max-width: 768px) {
-  .yes-zone {
-    left: 34%;
-    top: 69.5%;
-  }
-
-  .no-zone {
-    left: 50.5%;
-    top: 69.5%;
-  }
-}
 @keyframes breathe {
   0% {
     transform: scale(1);

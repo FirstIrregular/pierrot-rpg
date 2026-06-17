@@ -35,17 +35,17 @@ export default function App() {
   const [frame, setFrame] = useState(0);
   const [crackFrame, setCrackFrame] = useState(-1);
 
-useEffect(() => {
-  [
-    ...neutralFrames,
-    ...smileFrames,
-    ...sadFrames,
-    ...crackFrames,
-  ].forEach((src) => {
-    const img = new Image();
-    img.src = src;
-  });
-}, []);
+  useEffect(() => {
+    [
+      ...neutralFrames,
+      ...smileFrames,
+      ...sadFrames,
+      ...crackFrames,
+    ].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
 
   useEffect(() => {
     if (mode !== "neutral") return;
@@ -58,41 +58,26 @@ useEffect(() => {
   }, [mode]);
 
   const playSmile = () => {
-  setMode("smile");
+    setMode("smile");
 
-  setFrame(0);
+    setFrame(0);
 
-  setTimeout(() => {
-    setFrame(1);
-  }, 250);
-
-  setTimeout(() => {
-    setFrame(2);
-  }, 550);
-};
+    setTimeout(() => setFrame(1), 250);
+    setTimeout(() => setFrame(2), 550);
+  };
 
   const playSad = () => {
-  setMode("sad");
+    setMode("sad");
 
-  setFrame(0);
-  setCrackFrame(0);
+    setFrame(0);
+    setCrackFrame(0);
 
-  setTimeout(() => {
-    setCrackFrame(1);
-  }, 50);
+    setTimeout(() => setCrackFrame(1), 50);
+    setTimeout(() => setCrackFrame(2), 100);
 
-  setTimeout(() => {
-    setCrackFrame(2);
-  }, 100);
-
-  setTimeout(() => {
-    setFrame(1);
-  }, 180);
-
-  setTimeout(() => {
-    setFrame(2);
-  }, 300);
-};
+    setTimeout(() => setFrame(1), 180);
+    setTimeout(() => setFrame(2), 300);
+  };
 
   const sprite =
     mode === "neutral"
@@ -102,34 +87,34 @@ useEffect(() => {
       : sadFrames[Math.min(frame, 2)];
 
   return (
-  <div className="screen">
-  <div className="game">
-
-    <img
-      src={sprite}
-      className="pierrot"
-    />
-
-    {crackFrame >= 0 && (
-      <img
-        src={crackFrames[crackFrame]}
-        className={`crack crack-${crackFrame}`}
-      />
-    )}
-
-    {mode === "neutral" && (
-      <>
-        <div
-          className="yes-zone"
-          onClick={playSmile}
+    <div className="screen">
+      <div className="game">
+        <img
+          src={sprite}
+          className="pierrot"
         />
 
-        <div
-          className="no-zone"
-          onClick={playSad}
-        />
-      </>
-    )}
+        {crackFrame >= 0 && (
+          <img
+            src={crackFrames[crackFrame]}
+            className={`crack crack-${crackFrame}`}
+          />
+        )}
 
-  </div>
-</div>);}
+        {mode === "neutral" && (
+          <>
+            <div
+              className="yes-zone"
+              onClick={playSmile}
+            />
+
+            <div
+              className="no-zone"
+              onClick={playSad}
+            />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

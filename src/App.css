@@ -68,11 +68,11 @@ body {
 .yes-zone {
   position: absolute;
 
-  width: 14%;
-  height: 7%;
+  width: 16%;
+  height: 9%;
 
-  left: 35%;
-  top: 81%;
+  left: 33%;
+  top: 78%;
 
   background: transparent;
 }
@@ -80,11 +80,11 @@ body {
 .no-zone {
   position: absolute;
 
-  width: 14%;
-  height: 7%;
+  width: 16%;
+  height: 9%;
 
-  left: 51%;
-  top: 81%;
+  left: 53%;
+  top: 78%;
 
   background: transparent;
 }
